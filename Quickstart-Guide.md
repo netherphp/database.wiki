@@ -1,0 +1,60 @@
+# Installation
+
+```shell
+composer install netherphp/database
+```
+
+
+
+# Configuration
+
+Without any arguments when you initialize a new database object in your code it will automatically try to connect to the server labeled as Default in the configuration array. Multiple servers can be configured by just adding more named entries.
+
+```php
+
+Nether\Option::Set([
+	'Nether.Database.Connections' => [
+		'Default' => new Nether\Database\ConnectionConfig(
+			Type: 'mysql',
+			Hostname: 'hostname',
+			Database: 'database',
+			Username: 'username',
+			Password: 'password'
+		)
+	]
+]);
+```
+
+
+
+# Basic Usage
+
+This is a super basic example of to get in and get a query done without using any of the fancy features. For advanced things see the various other sections of this wiki.
+
+```php
+// collect some data and create a tokenised array keyed in the style
+// of pdo bound params, so we can let that handle our injection protection.
+
+$Input = [
+	':ID'   => (int)$_POST['ID'],
+	':Name' => $_POST['Name']
+];
+
+// now hit the database with the info.
+
+$Database = new Nether\Database;
+$Result = $Database->Query(
+	'UPDATE Users SET Name=:Name WHERE ID=:ID;',
+	$Input
+);
+
+// decide if we should move on.
+
+if(!$Result->IsOK())
+echo $Result->GetError();
+
+else
+echo "User {$Input[':ID']} updated.";
+
+```
+
