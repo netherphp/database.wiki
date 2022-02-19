@@ -23,7 +23,7 @@ class User {
 With that class annotated as such the SQL to create that table can now be generated automatically, and also executed against a server if desired.
 
 ```shell
-bob@techweb1:/opt/web-dev git:master $ netherdb sql-create Local\\Test\\User
+$ netherdb sql-create Local\\Test\\User
 ```
 
 ```sql
@@ -36,3 +36,23 @@ CHARSET=utf8mb4
 COLLATE=utf8mb4_general_ci
 ENGINE=InnoDB
 ```
+
+
+
+# Available Annotations
+
+All of the annotations in Nether\Database are geared towards using named arguments. Prefix and supply the arguments you want, skip the arguments that the defaults are fine for, and give zero regards about the ordering of the arguments. Thusly examples here always prefixing arguments using their name prefix.
+
+## Meta\TableClass(Name: 'TableName')
+
+This is the primary annotation that allows the system to work, telling what table this class models.
+
+**Required Arguments:**
+* string Name
+
+**Optional Arguments:**
+* string Charset
+* string Collate
+* string Engine
+* string Comment
+
