@@ -8,7 +8,7 @@ composer install netherphp/database
 
 # Configuration
 
-Without any arguments when you initialize a new database object in your code it will automatically try to connect to the server labeled as Default in the configuration array. Multiple servers can be configured by just adding more named entries.
+Without any arguments when you initialize a new database object in your code it will automatically try to connect to the server labeled as Default in the configuration array. Multiple servers can be configured by adding more named entries.
 
 ```php
 
