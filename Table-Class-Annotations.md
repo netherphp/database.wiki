@@ -71,8 +71,23 @@ class User {
 
 ## InsertReuseUnique
 
+## MultiFieldIndex
+
 # Property Annotations
 
 ## PrimaryKey
 
 ## ForeignKey
+
+## FieldIndex
+
+## TypeInt
+
+Also: TypeIntTiny, TypeIntSmall, TypeIntMedium, TypeIntBig
+
+## TypeChar
+
+Also: TypeVarChar
+
+## TypeText
+
