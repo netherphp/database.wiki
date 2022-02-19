@@ -29,7 +29,7 @@ Nether\Option::Set([
 
 # Basic Usage
 
-This is a super basic example of to get in and get a query done without using any of the fancy features. For advanced things see the various other sections of this wiki.
+This is a super basic example to get in and get a query done without using any of the fancy features. For advanced things see the various other sections of this wiki.
 
 ```php
 // collect some data and create a tokenised array keyed in the style
