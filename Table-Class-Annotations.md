@@ -65,7 +65,7 @@ class User {
 
 ## InsertIgnore
 
-Nobody thinks this is a good idea but if you just need to ignore INSERT errors for whatever reason, this annotation will do that for you. Example: On MySQL this is done by converting `INSERT` into `INSERT IGNORE`
+Nobody will admit in public that this is a good idea but it is needed to ignore INSERT errors for whatever reason, this annotation will do that for. Example: On MySQL this is done by converting `INSERT` into `INSERT IGNORE`.
 
 ```php
 #[Nether\Database\Meta\TableClass(Name: 'Users')]
