@@ -67,7 +67,35 @@ class User {
 
 ## InsertUpdate
 
+If a table has a UNIQUE index and you try to INSERT a new row that collides with that index the query will fail because of the duplication protection doing its job. This attribute will then perform an UPDATE on that old row with whatever additional data was provided to the INSERT rather than return failure. Example: On MySQL this is done by appending a `ON DUPLICATE KEY UPDATE (<ProvidedFieldData>)` to the end of INSERT queries.
+
+**Requirements**
+* A table with a UNIQUE index.
+
+```php
+#[Nether\Database\Meta\TableClass(Name: 'Users')]
+#[Nether\Database\Meta\InsertReuseUnique]
+class User {
+```
+
 ## InsertReuseUnique
+
+If a table has a UNIQUE index and you try to INSERT a new row that collides with that index the query will fail because of the duplication protection doing its job. If you choose to believe that is not an actual error case, this attribute will allow the query to pass without error.
+
+Additionally, when you INSERT new rows you always get back the new row that was inserted. In the case of UNIQUE collisions though the database does not return the last insert ID as nothing was inserted. This attribute insures that the row that already exists will be returned, ergo reused, in the case that an INSERT "fails" for this reason.
+
+Example: On MySQL this is done by appending `ON DUPLICATE KEY UPDATE <PK>=LAST_INSERT_ID(<PK>)` to the end of INSERT queries which allows LAST_INSERT_ID() to do its job of fetching the pre-existing row.
+
+**Requirements**
+* A table with a UNIQUE index.
+* A field with the `PrimaryKey` attribute, or
+* `$Verse->PrimaryKey('FieldName')`
+
+```php
+#[Nether\Database\Meta\TableClass(Name: 'Users')]
+#[Nether\Database\Meta\InsertReuseUnique]
+class User {
+```
 
 ## MultiFieldIndex
 
