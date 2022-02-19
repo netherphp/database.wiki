@@ -65,6 +65,14 @@ class User {
 
 ## InsertIgnore
 
+Nobody thinks this is a good idea but if you just need to ignore INSERT errors for whatever reason, this annotation will do that for you. Example: On MySQL this is done by converting `INSERT` into `INSERT IGNORE`
+
+```php
+#[Nether\Database\Meta\TableClass(Name: 'Users')]
+#[Nether\Database\Meta\InsertIgnore]
+class User {
+```
+
 ## InsertUpdate
 
 If a table has a UNIQUE index and you try to INSERT a new row that collides with that index the query will fail because of the duplication protection doing its job. This attribute will then perform an UPDATE on that old row with whatever additional data was provided to the INSERT rather than return failure. Example: On MySQL this is done by appending a `ON DUPLICATE KEY UPDATE (<ProvidedFieldData>)` to the end of INSERT queries.
@@ -74,7 +82,7 @@ If a table has a UNIQUE index and you try to INSERT a new row that collides with
 
 ```php
 #[Nether\Database\Meta\TableClass(Name: 'Users')]
-#[Nether\Database\Meta\InsertReuseUnique]
+#[Nether\Database\Meta\InsertUpdate]
 class User {
 ```
 
