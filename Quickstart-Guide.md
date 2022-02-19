@@ -18,9 +18,21 @@ Nether\Database\ConnectionConfig::LoadFromJSON(sprintf(
 ));
 ```
 
-# Configuration (Manual)
-
 Multiple servers can be configured by adding more named entries.
+
+```json
+{
+	"Default": {
+		"Type": "mysql",
+		"Hostname": "hostname",
+		"Database": "database",
+		"Username": "username",
+		"Password": "password"
+	}
+}
+```
+
+# Configuration (Manual)
 
 ```php
 
