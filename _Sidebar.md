@@ -1,1 +1,3 @@
-hmm
+# Main
+
+[Home](wiki/Home)
