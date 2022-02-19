@@ -20,7 +20,7 @@ class User {
 }
 ```
 
-With that class annotated as such the SQL to create that table can now be generated automatically, and also executed against a server if desired.
+With that class annotated as such the SQL to create that table can now be generated automatically. The library also uses these annotations to configure Verse objects to work the best as they can for the table in question.
 
 ```shell
 $ netherdb sql-create Local\\Test\\User
