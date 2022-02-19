@@ -1,3 +1,4 @@
-This is the documentation for Nether\Database. See the sidebar index for the various sections as they are being built.
+Nether\Database is a PHP 8.0+ library for connecting to and running queries against database servers. It has the ability to be as basic as needed, where you straight up write queries and send them. It also includes an SQL generator called Verse to help abstract from writing SQL by hand inline.
 
 * [Quickstart Guide](wiki/Quickstart-Guide)
+
