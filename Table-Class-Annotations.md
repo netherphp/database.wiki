@@ -41,7 +41,7 @@ ENGINE=InnoDB
 
 # Available Annotations
 
-All of the annotations in Nether\Database are geared towards using named arguments. Prefix and supply the arguments you want, skip the arguments that the defaults are fine for, and give zero regards about the ordering of the arguments. Thusly examples here always prefixing arguments using their name prefix.
+All of the annotations in Nether\Database are geared towards using named arguments. Prefix and supply the arguments you want, skip the arguments that the defaults are fine for, and give zero regards about the ordering of the arguments. Thusly examples here always prefixing arguments using their name prefix. Most arguments if omitted will default to something *Actually Reasonable, Probably* depending on what database driver is being used.
 
 ## TableClass
 
