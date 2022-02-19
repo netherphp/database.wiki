@@ -1,6 +1,6 @@
 # Overview
 
-Verse is to help try and avoid needing to write literal SQL inline. The best way to begin a Verse is to ask the database for a fresh one. This will return back a new `Verse` object pre-configured to that connection.
+Verse is to help avoid writing literal SQL inline. The best way to begin a Verse is to ask the database for a fresh one. This will return back a new `Verse` object pre-configured to that connection.
 
 ```php
 $SQL = (
