@@ -11,6 +11,8 @@ $ netherdb sql-create Local\\Test\\User
 ```
 
 ```sql
+-- SQL BEGIN
+
 CREATE TABLE `Users` (
         `ID` BIGINT UNSIGNED AUTO_INCREMENT,
         `Name` VARCHAR(32),
@@ -19,6 +21,8 @@ CREATE TABLE `Users` (
 CHARSET=utf8mb4
 COLLATE=utf8mb4_general_ci
 ENGINE=InnoDB
+
+-- SQL END
 ```
 
 With a DB connection:
