@@ -19,7 +19,8 @@ It is also able to use the Table Class attributes to prepare itself.
 
 ```php
 $SQL = (
-	Nether\Database\Verse::FromMetaInsert('User')
+	Nether\Database::Get()
+	->NewMetaInsert('User')
 	->Fields([ 'Name' => ':Name' ])
 );
 
