@@ -1,4 +1,6 @@
-# sql-create FQCN [--database=DBALIAS]
+# sql-create
+
+`netherdb sql-create $class [--database=$alias]`
 
 Given a class name it will be autoloaded and all the relevant attributes will be read to generate the SQL that describes this table. If the `--database` exists and a valid configuration is found, this query will be executed on that server.
 
