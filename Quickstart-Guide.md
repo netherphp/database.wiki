@@ -18,7 +18,7 @@ Nether\Database\ConnectionConfig::LoadFromJSON(sprintf(
 ));
 ```
 
-Multiple servers can be configured by adding more named entries.
+Multiple servers can be configured by adding more named entries. The Type field is the name of the PDO driver to use.
 
 ```json
 {
