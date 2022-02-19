@@ -1,6 +1,6 @@
 # Documentation
 
 * **[Home](wiki/Home)**
-* **[Quickstart Guide](wiki/Quickstart-Guide)**
-* **[Table Class Annotations](wiki/Table-Class-Annotations)**
+* **[Quickstart Guide](/netherphp/database/wiki/Quickstart-Guide)**
+* **[Table Class Annotations](/netherphp/database/wiki/Table-Class-Annotations)**
 
