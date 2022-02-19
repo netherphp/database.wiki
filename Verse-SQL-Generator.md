@@ -15,7 +15,7 @@ $Result = $SQL->Query([ ':ID' => 42 ]);
 $Row = $Result->Next();
 ```
 
-It is also able to use the Table Class attributes to prepare itself. For this simple user table it is not that big of a deal but where it really helps is when you start using things like `InsertUpdate` or `InsertReuseUnique` attributes, as then Verse is able to generate better SQL to make that behaviour work automatically.
+It is also able to use the Table Class attributes to prepare itself.
 
 ```php
 $SQL = (
@@ -27,6 +27,28 @@ $Result = $SQL->Query([ ':Name' => 'Bob' ]);
 $User = User::GetByID($Result->LastInsertID());
 ```
 
+For that simple user table it is not that big of a deal but where it really helps is when you start using things like `InsertUpdate` or `InsertReuseUnique` attributes, as then Verse is able to generate better SQL to make that behaviour work automatically. The following example assumes the table `UserBookmarks` has a UNIQUE index across both `UserID` and `URL` which would normally cause the 2nd INSERT to fail. After adding the `InsertReuseUnique` attribute to the `UserBookmark` class, both attempts to INSERT will return the same row.
+
+```php
+$SQL = (
+	Nether\Database\Verse::FromMetaInsert('UserBookmark')
+	->Fields([
+		'UserID' => ':UserID',
+		'URL'    => ':URL'
+	])
+);
+
+// this insert will succeed.
+
+$Result = $SQL->Query([ ':UserID' => 42, ':URL' => 'https://pegasusgate.net' ]);
+$Bookmark1 = $Result->GetInsertID();
+
+// this insert would have failed, but instead will return the id of the previous insert.
+
+$Result = $SQL->Query([ ':UserID' => 42, ':URL' => 'https://pegasusgate.net' ]);
+$Bookmark2 = $Result->GetInsertID();
+
+```
 
 
 # API Reference
