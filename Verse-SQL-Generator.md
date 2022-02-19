@@ -31,7 +31,8 @@ For that simple user table it is not that big of a deal but where it really help
 
 ```php
 $SQL = (
-	Nether\Database\Verse::FromMetaInsert('UserBookmark')
+	Nether\Database::Get()
+	->NewVerseInsert('UserBookmark')
 	->Fields([
 		'UserID' => ':UserID',
 		'URL'    => ':URL'
