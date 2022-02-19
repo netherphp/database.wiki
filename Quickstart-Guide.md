@@ -51,10 +51,10 @@ $Result = $Database->Query(
 // decide if we should move on.
 
 if(!$Result->IsOK())
-echo $Result->GetError();
+echo $Result->GetError(), PHP_EOL;
 
 else
-echo "User {$Input[':ID']} updated.";
+echo "User {$Input[':ID']} updated.", PHP_EOL;
 
 ```
 
