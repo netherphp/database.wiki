@@ -52,6 +52,8 @@ $Bookmark2 = $Result->GetInsertID();
 
 ```
 
+Without Verse automatically reading the Table Class Annotations, you would have needed to manually do some foolery to append something like `ON DUPLICATE KEY UPDATE ID=LAST_INSERT_ID(ID)` to your query prior to executing it.
+
 
 # API Reference
 
