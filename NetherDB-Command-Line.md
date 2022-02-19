@@ -1,10 +1,10 @@
 # sql-create
 
-`netherdb sql-create $Class[--db=$Alias] [--conf=$PathToJSON]`
+`netherdb sql-create $Class [--db=$Alias] [--conf=$PathToJSON]`
 
 Given a class name it will be autoloaded and all the relevant attributes will be read to generate the SQL that describes this table. If the database config was supplied it will then ask you if you'd like to execute it upon that server.
 
-Namespace path to the class may be written normally but shell escaped (so \\ likely) but also with . or - as namespace separators instead just to make it easier to deal with CLI things.
+Namespace path to the class may be written normally but shell escaped (so `\\` likely) but also with `.` or `-` as namespace separators instead just to make it easier to deal with CLI things.
 
 ```shell
 $ netherdb sql-create Local\\Test\\User
@@ -20,6 +20,8 @@ CHARSET=utf8mb4
 COLLATE=utf8mb4_general_ci
 ENGINE=InnoDB
 ```
+
+With a DB connection:
 
 ```shell
 $ netherdb sql-create Local.Test.Entity --db=Default --conf=conf/env/dev/netherdb.json
@@ -42,4 +44,14 @@ Execute on Default?
 (y/n): y
 
 > OK
+```
+
+If there are any errors when executing the query they will be presented.
+
+```shell
+Execute on Default?
+(y/n): y
+
+> Table 'TestEntity' already exists
+ERROR: query failed
 ```
