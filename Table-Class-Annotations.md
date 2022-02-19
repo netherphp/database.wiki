@@ -10,12 +10,10 @@ class User {
 
 	#[Meta\TypeIntBig(Unsigned: TRUE, AutoInc: TRUE)]
 	#[Meta\PrimaryKey]
-	public int
-	$ID = 0;
+	public int $ID = 0;
 
 	#[Meta\TypeVarChar(Size: 32)]
-	public string
-	$Name = '';
+	public string $Name = '';
 
 }
 ```
