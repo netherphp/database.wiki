@@ -6,9 +6,21 @@ composer install netherphp/database
 
 
 
-# Configuration
+# Configuration (JSON)
 
-Without any arguments when you initialize a new database object in your code it will automatically try to connect to the server labeled as Default in the configuration array. Multiple servers can be configured by adding more named entries.
+To prepare configuration automatically from a JSON file add a `LoadFromJSON` call to your application's main configuration.
+
+```php
+Nether\Database\ConnectionConfig::LoadFromJSON(sprintf(
+	'%s/conf/env/%s/netherdb.json',
+	ProjectRoot,
+	ENV
+));
+```
+
+# Configuration (Manual)
+
+Multiple servers can be configured by adding more named entries.
 
 ```php
 
