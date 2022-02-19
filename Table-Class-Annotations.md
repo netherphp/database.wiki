@@ -8,7 +8,7 @@ use Nether\Database\Meta;
 #[Meta\TableClass(Name: 'Users')]
 class User {
 
-	#[Meta\TypeIntBig(Unsigned: TRUE)]
+	#[Meta\TypeIntBig(Unsigned: TRUE, AutoInc: TRUE)]
 	#[Meta\PrimaryKey]
 	public int
 	$ID = 0;
@@ -28,7 +28,7 @@ $ netherdb sql-create Local\\Test\\User
 
 ```sql
 CREATE TABLE `Users` (
-        `ID` BIGINT UNSIGNED,
+        `ID` BIGINT UNSIGNED AUTO_INCREMENT,
         `Name` VARCHAR(32),
         PRIMARY KEY (`ID`) USING BTREE
 )
